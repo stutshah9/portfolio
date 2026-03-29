@@ -6,6 +6,9 @@
     --secondary: rgba(245, 0, 47, 0.61); 
     --buttonHover: rgba(245, 0, 47, 0.42);
     --smallButtonHover: rgba(0, 0, 0, .25);
+    --surface: rgba(12, 12, 22, 0.62);
+    --surfaceBorder: rgba(255, 255, 255, 0.18);
+    --mutedText: rgba(255, 255, 255, 0.82);
 }
 
 html {
@@ -27,7 +30,7 @@ body {
     min-height: 100%;
     /* The image used for the site background. Try changing skyscape.jpg to stars.jpg. Put a replacement photo in the images folder and, in line 21 below, replace skyscape.jpg with yourbackgroundfilename.jpg */
     /* The linear gradient darkens the image, like putting a sunglasses lens on top of it. If you want to darken the image even more, change 0.1 (both times) to 0.3 or higher */
-    background: linear-gradient(rgba(0, 0, 0, 0.1), rgba(0, 0, 0, 0.1)), url(../images/felipe-vieira-PI3Jbv1hBlA-unsplash.jpg);
+    background: linear-gradient(135deg, rgba(12, 8, 20, 0.68), rgba(74, 16, 32, 0.45)), url(../images/felipe-vieira-PI3Jbv1hBlA-unsplash.jpg);
     /* Prevents the browser from repeating or "tiling" the background image */
     background-repeat: no-repeat;
     background-position: center;
@@ -46,6 +49,7 @@ body {
 
 h1 {
     font-size: 1em;
+    margin-bottom: .2em;
 }
 
 h2 {
@@ -53,26 +57,39 @@ h2 {
     margin-bottom: 0;
 }
 
+p {
+    margin-top: 0;
+}
+
 img {
-    margin: .5em 1em;
-    /* border: 1px solid #ccc; */
+    margin: .5em 1em 1em;
     border-radius: 50%;
-    height: 150px;
+    border: 4px solid rgba(255, 255, 255, 0.9);
+    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
+    height: 170px;
+    width: 170px;
     max-width: 100%;
     object-fit: cover;
-    /* Resizes the image to cover the entire container */
 }
 
 .container {
     text-align: center;
     width: 100%;    
-    padding: 0;
+    padding: 2.5rem 1.25rem 3rem;
     margin-right: auto;
     margin-left: auto;
+    margin-top: 2rem;
+    margin-bottom: 2rem;
     flex: 1;
     display: flex;
     flex-direction: column;
     justify-content: center;
+    gap: .5rem;
+    background: var(--surface);
+    border: 1px solid var(--surfaceBorder);
+    border-radius: 28px;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.28);
+    backdrop-filter: blur(14px);
 }
 
 .image-container {
@@ -89,11 +106,30 @@ img {
 }
 
 .name strong {
-    background-color: rgba(0, 0, 0, 0.50);
+    background-color: rgba(0, 0, 0, 0.30);
+    padding: 0 .2em;
+    border-radius: .25em;
+}
+
+.hero-tag {
+    align-self: center;
+    padding: .4rem .9rem;
+    border: 1px solid rgba(255, 255, 255, 0.24);
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.10);
+    color: var(--mutedText);
+    font-size: .85em;
+    letter-spacing: .08em;
+    text-transform: uppercase;
 }
 
 .section-header {
-    padding-top: .5em;
+    padding-top: 1.1em;
+}
+
+.section-header p {
+    color: var(--mutedText);
+    font-size: .92em;
 }
 
 .button,
@@ -110,15 +146,15 @@ img {
 }
 
 .button, .external-link {
-    border: 1px solid var(--primaryText);
-    border-radius: 20px;
-    box-shadow: 7px 6px 28px 1px rgba(0, 0, 0, 0.24);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    border-radius: 22px;
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.22);
     overflow: hidden;
     white-space: nowrap;
     display: inline-block;
-    background-color: var(--primary);
+    background: linear-gradient(135deg, rgba(245, 0, 47, 0.92), rgba(245, 0, 47, 0.72));
     cursor: pointer;
-    transition: 0.2s all;
+    transition: 0.2s all ease;
 }
 
 .button:not(.highlight) {
@@ -126,11 +162,14 @@ img {
 }
 
 @media (hover: hover) {
-    .button:hover { background-color: var(--buttonHover); }
+    .button:hover {
+        background: linear-gradient(135deg, rgba(245, 0, 47, 0.72), rgba(245, 0, 47, 0.52));
+        transform: translateY(-1px);
+    }
 }
 
 .button.highlight {
-    background-color: var(--secondary);
+    background: linear-gradient(135deg, rgba(255, 88, 126, 0.95), rgba(245, 0, 47, 0.75));
 }
 
 .button:active, .external-link:active { 
@@ -142,6 +181,14 @@ img {
 
 .intro {
     margin: 0 auto;
+    font-size: 1.1em;
+    line-height: 1.7;
+}
+
+.intro-secondary {
+    color: var(--mutedText);
+    font-size: .95em;
+    padding-top: 0;
 }
 
 .section {
@@ -181,16 +228,21 @@ img {
     display: flex;
     text-align: left;
     flex-direction: column;
-    padding: 0 .6em;
+    padding: 1rem 1rem .2rem;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 20px;
+    margin-top: .35rem;
 }
 
 .description > p {
     margin: .5em 0;
+    color: var(--mutedText);
 }
 
 .footer {
   font-size: .66em;
-  background-color: rgba(0, 0, 0, .5);
+  background-color: rgba(6, 6, 12, .72);
   color: rgba(225, 225, 225, .8);
   text-decoration: none;
   width: 100%;
@@ -222,11 +274,13 @@ img {
 @media (min-width: 768px) {
     .container {
         max-width: 768px;
+        padding-left: 2.5rem;
+        padding-right: 2.5rem;
     }
     
     .button,
     .intro,
     .slidedown {
-        width: 40%;
+        width: 56%;
     }
 }
