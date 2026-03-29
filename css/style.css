@@ -44,6 +44,16 @@ body {
     align-items: center;
 }
 
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background:
+        radial-gradient(circle at top left, rgba(245, 0, 47, 0.24), transparent 30%),
+        radial-gradient(circle at bottom right, rgba(255, 255, 255, 0.12), transparent 28%);
+    pointer-events: none;
+}
+
 h1 {
     font-size: 1em;
 }
@@ -66,7 +76,7 @@ img {
 .container {
     text-align: center;
     width: 100%;    
-    padding: 0;
+    padding: 1.5em 0 2em;
     margin-right: auto;
     margin-left: auto;
     flex: 1;
@@ -93,7 +103,9 @@ img {
 }
 
 .section-header {
-    padding-top: .5em;
+    padding-top: 1.1em;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
 }
 
 .button,
@@ -114,11 +126,13 @@ img {
     border-radius: 20px;
     box-shadow: 7px 6px 28px 1px rgba(0, 0, 0, 0.24);
     overflow: hidden;
-    white-space: nowrap;
+    white-space: normal;
+    line-height: 1.35;
     display: inline-block;
     background-color: var(--primary);
     cursor: pointer;
     transition: 0.2s all;
+    backdrop-filter: blur(4px);
 }
 
 .button:not(.highlight) {
@@ -142,6 +156,32 @@ img {
 
 .intro {
     margin: 0 auto;
+    max-width: 38rem;
+    text-shadow: 0 2px 14px rgba(0, 0, 0, 0.35);
+}
+
+.vibe-card {
+    width: min(85%, 38rem);
+    margin: 1em auto 0;
+    padding: 1em 1.2em;
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    border-radius: 18px;
+    background: rgba(0, 0, 0, 0.32);
+    backdrop-filter: blur(5px);
+    box-shadow: 7px 6px 28px 1px rgba(0, 0, 0, 0.18);
+}
+
+.vibe-card p {
+    margin: 0;
+}
+
+.vibe-title {
+    color: var(--secondaryText);
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    font-size: 0.78em;
+    margin-bottom: 0.45em;
 }
 
 .section {
@@ -182,6 +222,8 @@ img {
     text-align: left;
     flex-direction: column;
     padding: 0 .6em;
+    background: rgba(0, 0, 0, 0.25);
+    border-radius: 0 0 18px 18px;
 }
 
 .description > p {
